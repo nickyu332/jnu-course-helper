@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "暨大选课助手 · 社区版",
+  "version": "1.0.0",
+  "description": "预存教学班号，定时或立即依次加选。仅操作当前选课页面，不退课。",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://jwxk.jnu.edu.cn/*"
+      ],
+      "js": [
+        "native.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://jwxk.jnu.edu.cn/*"
+      ],
+      "js": [
+        "dom.js",
+        "assistant.js"
+      ]
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "minimum_chrome_version": "111"
+}
